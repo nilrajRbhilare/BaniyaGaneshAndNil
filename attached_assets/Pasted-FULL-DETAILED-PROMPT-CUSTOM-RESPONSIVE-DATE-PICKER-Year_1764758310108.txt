@@ -1,0 +1,179 @@
+FULL DETAILED PROMPT: CUSTOM RESPONSIVE DATE PICKER
+Year → Month (WORDS) → Day | Output in Numbers | Fully Responsive UI
+1. Final Output Format (Always Numbers)
+
+After selecting a date, the input box must display the date only in numeric format:
+
+DD/MM/YYYY
+Examples:
+
+03/11/2027
+
+21/02/2025
+
+Month must always appear as a two-digit number (01–12).
+
+2. Date Picker Structure (Three-Step Flow)
+STEP 1 — Year Selection View
+
+When clicking the date input or clicking the year header:
+
+Show a grid of years (scrollable).
+
+Show 12–20 years per view.
+
+Provide navigation arrows:
+
+Each click jumps backward/forward by a fixed range (e.g., ±12 years).
+
+User taps a year, and automatically moves to Month View.
+
+STEP 2 — Month Selection View (Month Names Only)
+
+After choosing a year, display 12 months in a clean responsive grid.
+
+Months must be shown as WORDS, not numbers:
+
+January  February  March
+April    May       June
+July     August    September
+October  November  December
+
+After user selects a month:
+
+Move to the Day Selection View for that specific month.
+
+STEP 3 — Day Selection View
+
+Display the calendar days for the selected month:
+
+Days shown only as numbers.
+
+Non-existent days must be disabled.
+
+Today can be highlighted.
+
+Selecting a day:
+
+Closes the calendar.
+
+Fills the input field with numeric date format (DD/MM/YYYY).
+
+3. Logic: Month Word → Month Number Conversion
+
+Internally convert month words into numeric month values for the final date output:
+
+Example:
+
+January → 01
+
+February → 02
+
+March → 03
+
+…
+
+December → 12
+
+4. RESPONSIVENESS — STRICT REQUIREMENTS
+
+The entire date picker must be fully responsive and work cleanly on:
+
+Desktop (1440px+)
+
+Laptop (1366px)
+
+Tablet (768px)
+
+Mobile (360px–430px)
+
+General Responsive Requirements
+
+No text overflow or clipping.
+
+Month names should wrap or resize correctly.
+
+Year grid and month grid must reflow based on screen width.
+
+Use flexible layouts (flex, grid, or auto-fit columns), NOT fixed widths.
+
+Pop-up calendar must remain fully visible within viewport.
+
+Tappable areas must be large enough on mobile (min 40px height).
+
+Inputs, arrows, and calendar container must scale proportionally.
+
+Responsive Behavior Per View
+Year View
+
+Desktop: 4–5 columns of years.
+
+Tablet: 3 columns.
+
+Mobile: 2 columns.
+
+Scrolling must remain smooth.
+
+Month View
+
+Desktop: 3 or 4 columns.
+
+Tablet: 3 columns.
+
+Mobile: 2 columns.
+
+Month names must wrap cleanly (e.g., “September” should not overflow).
+
+Day View
+
+Maintain a 7-column grid.
+
+Day squares auto-resize.
+
+Weeks wrap correctly.
+
+Tap areas stay large enough on small screens.
+
+5. UI/UX Requirements
+
+Clean, modern, minimal design.
+
+Smooth transitions between Year → Month → Day views.
+
+Calendar should animate (fade/slide).
+
+Navigation arrows must stay aligned and not jump around on resize.
+
+When moving between views, layout must not shift or break.
+
+6. Manual Input (Optional)
+
+Allow user to type date in numeric format.
+
+Validate incorrect inputs:
+
+Wrong day range
+
+Wrong month
+
+Wrong separators
+
+Invalid dates (e.g., 30/02/2024)
+
+7. Example Selection Flow
+
+User clicks input →
+Chooses 2029 →
+Chooses September →
+Chooses 19 →
+
+Final value displayed:
+
+19/09/2029
+
+If you want, I can now generate:
+
+✔ Fully working React component (with responsiveness)
+✔ Tailwind CSS version
+✔ Material UI custom date picker
+✔ HTML + CSS + JS standalone version

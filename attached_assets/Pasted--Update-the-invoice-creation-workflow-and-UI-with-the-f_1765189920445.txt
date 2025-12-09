@@ -1,0 +1,149 @@
+“Update the invoice creation workflow and UI with the following features and enhancements:”
+
+1) Customer Dropdown → Add “New Customer” Option
+
+When a user opens the Customer dropdown during invoice creation:
+
+Add an option at the bottom or top:
+➕ New Customer
+
+When the user clicks New Customer:
+
+They should be redirected to the Customers → New Customer page.
+
+After successfully adding the new customer:
+
+Automatically return to the Create Invoice page.
+
+The newly added customer should already be pre-selected in the dropdown.
+
+The new customer must appear immediately in the dropdown list (no refresh required).
+
+2) Billing Address Must Be Editable
+
+On the invoice creation page:
+
+The Billing Address field must be editable.
+
+Default behavior:
+
+Autofill billing address from the selected customer.
+
+Allow the user to manually edit it on the invoice.
+
+Edited address must be saved only on the invoice, not in the customer profile
+(unless user explicitly updates customer later).
+
+3) Terms Dropdown — Use the Advanced Dropdown UI (as per your reference image)
+
+Update the Terms dropdown to match the modern dropdown seen in your provided screenshots (search bar, scroll, highlight).
+
+The dropdown must include:
+
+Existing Options
+
+Due on Receipt
+
+Net 15
+
+Net 30
+
+Net 45
+
+Net 60
+
+Due end of the month
+
+Due end of next month
+
+Add New Option
+
+PAID
+
+Features to Add
+
+A search bar at the top (same UI as your sample dropdown).
+
+Smooth scrolling and exact highlighting behavior.
+
+"Configure Terms" link at bottom (optional, if needed later).
+
+4) Invoice Status Logic Based on Terms
+
+Update the list-view invoice status automatically based on the selected Terms.
+
+Rules
+
+If Terms = “PAID”
+
+Invoice status should display:
+
+PAID (green badge)
+
+No due date calculation needed.
+
+If Terms = “Due on Receipt”
+
+Status = DUE TODAY until payment is received.
+
+If Terms = Net 15 / Net 30 / Net 45 / Net 60
+
+Calculate Due Date = Invoice Date + Term days.
+
+Status:
+
+DUE IN X DAYS (if due date in the future)
+
+OVERDUE (if today > due date)
+
+PAID (only after payment)
+
+If Terms = “End of Month” or “End of Next Month”
+
+Calculate final due date accordingly.
+
+Status behavior same as above.
+
+Status Must Appear in Invoice List
+
+Just like the modern UI you showed:
+
+Draft
+
+Paid
+
+Due in X days
+
+Overdue
+
+Sent
+
+Scheduled
+
+Ensure visual styling matches your existing theme.
+
+5) General UI Behavior
+
+Dropdown must have a non-transparent white background.
+
+Must not overlap or clip behind other components.
+
+Add slight shadow + border radius for clean UI.
+
+Match spacing and styling of the screenshots you uploaded.
+
+✅ Final Expected Output
+
+By the end of implementation:
+
+Customer dropdown includes New Customer and navigates correctly.
+
+Billing address editable with autofill + manual override.
+
+Terms dropdown fully redesigned using your sample UI.
+
+New “PAID” term added.
+
+Invoice list automatically updates status based on Term logic.
+
+Cleaner UI with consistent dropdown behavior.

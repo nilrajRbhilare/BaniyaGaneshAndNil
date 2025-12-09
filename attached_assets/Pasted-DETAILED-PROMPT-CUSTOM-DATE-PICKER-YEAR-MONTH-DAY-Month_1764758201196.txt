@@ -1,0 +1,140 @@
+DETAILED PROMPT: CUSTOM DATE PICKER (YEAR → MONTH → DAY)
+Month shown as WORD in calendar, but saved as NUMBER
+1. Final Date Format (Numbers Only)
+
+After the user completes selection, the date displayed in the input box must be:
+
+DD/MM/YYYY
+or
+DD-MM-YYYY
+(whichever format is chosen)
+
+Examples:
+
+05/01/2026
+
+22/11/2024
+
+Month MUST be shown as a number in the output (01–12).
+
+2. Calendar Behavior (Three-step Flow)
+STEP 1 — Year Selection
+
+When the date input is clicked:
+
+Calendar opens.
+
+If the user clicks the Year section/header:
+
+Show a scrollable grid list of years.
+
+Allow navigation backward and forward (e.g., arrows jump ±12 years).
+
+Display ~12–20 years per view.
+
+Year selection rule:
+
+Selecting a year automatically moves to Month Selection View.
+
+STEP 2 — Month Selection (Month Names Visible)
+
+After choosing the year, show a month grid (12 months).
+
+Each month must appear in WORDS, such as:
+
+January    February    March
+April      May         June
+July       August      September
+October    November    December
+
+Month selection rule:
+
+Selecting a month switches the calendar to Day Selection View for that month.
+
+STEP 3 — Day Selection
+
+Show the day grid for the selected month.
+
+Rules:
+
+Days appear as numbers only.
+
+Highlight today.
+
+Disable impossible dates.
+
+Day selection rule:
+
+When a day is clicked:
+
+Calendar closes.
+
+Final date inserted into the input field as numbers only →
+Example: 18/03/2027
+(March → 03)
+
+3. Internal Logic: Month Word → Month Number
+
+When user picks a month word:
+
+Month Word	Output Number
+January	01
+February	02
+March	03
+April	04
+May	05
+June	06
+July	07
+August	08
+September	09
+October	10
+November	11
+December	12
+
+This conversion happens silently when building the final output.
+
+4. UI Requirements
+
+Responsive across laptop, tablet, and mobile.
+
+No text overflow, clipping, or misalignment.
+
+Clean transitions between:
+
+Year → Month → Day
+
+Smooth slide or fade animations.
+
+Grid layouts must stay consistent even on small screens.
+
+Buttons (< >) must:
+
+Jump years in Year View
+
+Navigate months in Day View
+
+5. Manual Input Support
+
+User may also type the date manually in numeric format.
+
+Validation must ensure:
+
+Correct format (DD/MM/YYYY)
+
+Only valid dates allowed (e.g., reject 31/11/2024)
+
+6. Example: Complete Workflow
+
+User action:
+
+Select 2028
+
+Select September
+
+Select 07
+
+Final output shown:
+
+07/09/2028
+
+Month is September internally, but final display is 09

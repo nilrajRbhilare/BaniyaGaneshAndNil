@@ -1,0 +1,106 @@
+Goal:
+Design and implement a responsive Invoice Creation UI with a fully functional Item Details section. Fix all layout issues where text overflows or components break on smaller screens.
+
+1. Invoice Creation → Item Details Section
+Add Column: “Discount”
+
+Each item row must include a Discount column with a selector to choose discount type.
+
+Discount Input Requirements
+
+Discount Type Selector:
+
+Option (a): Percentage (%)
+
+Option (b): Flat amount (Rs)
+
+When % is selected → discount field accepts percentage values (0–100).
+
+When Rs is selected → discount field accepts numeric rupee values.
+
+Discount amount should auto-recalculate line total.
+
+2. Invoice Creation → Item Details → GST Field
+
+Add a GST dropdown for each item.
+
+GST Options
+
+Non-taxable
+
+GST0 [0%]
+
+GST5 [5%]
+
+GST12 [12%]
+
+GST18 [18%]
+
+GST28 [28%]
+
+New Tax → Should trigger a small modal to let user define:
+
+Tax Name
+
+Tax Percentage
+
+Save & reuse for later items
+
+GST Calculation Rules
+
+GST should apply after discount.
+
+GST breakdown should update dynamically in invoice summary.
+
+3. UI / UX Requirements
+Responsiveness
+
+Fix all fields where text is overflowing, misaligned, or clipping.
+
+The entire invoice form must be fully responsive for:
+
+Desktop (full width)
+
+Laptop (1366px)
+
+Tablet (768px)
+
+Mobile (360px)
+
+Specific Fixes
+
+Item table columns must wrap text properly, not stretch beyond container.
+
+Ensure input boxes resize proportionally.
+
+Use flexbox or grid layout, not fixed widths.
+
+Buttons and dropdowns must not break layout on small screens.
+
+Long item names should wrap into multiple lines without distorting row height.
+
+Discount + GST dropdowns must not overflow outside the cell.
+
+4. UI Guidelines
+
+Clean, minimal, modern layout.
+
+Consistent spacing and padding.
+
+Labels must be readable, aligned, and not clipped.
+
+Validation messages should not break layout.
+
+5. Functional Expectations
+
+Editing any item field recalculates:
+
+Line Total (Qty × Rate − Discount + GST)
+
+Subtotal
+
+Tax Summary
+
+Final Total
+
+Adding or deleting rows should not break alignment.

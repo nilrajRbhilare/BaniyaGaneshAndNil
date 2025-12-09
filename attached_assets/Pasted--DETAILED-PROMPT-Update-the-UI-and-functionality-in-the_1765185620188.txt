@@ -1,0 +1,87 @@
+✅ DETAILED PROMPT
+
+“Update the UI and functionality in the following sections of the project:
+
+1) Sidebar → Create Invoice → Invoice List
+
+Redesign the invoice list layout to match the UI style shown in the reference image.
+
+The invoice list should have:
+
+A left sidebar showing invoice items vertically.
+
+Each list item must display:
+
+Customer name
+
+Invoice number
+
+Invoice date
+
+Status badge (Draft, Paid, Due, etc.)
+
+Amount on the right
+
+Proper spacing, bold titles, subtle borders, and clean alignment.
+
+Ensure active invoice selection highlights the invoice (like the reference image).
+
+The right side should show the full invoice preview with tabs like:
+
+What's Next
+
+Comments & History
+
+Payments
+
+All action buttons (edit, download PDF, send email, delete, etc.) must be positioned cleanly at the top without overlapping.
+
+2) Sidebar → Dashboard (Responsiveness Fix)
+
+Make the entire dashboard responsive exactly like the reference image.
+
+Fix the issue where some data cards are overflowing outside their defined size.
+
+For each dashboard card (Revenue, Invoices Paid, Pending, New Customers):
+
+Maintain correct padding and text scaling.
+
+Ensure icons, amounts, percentages, and labels resize properly on smaller screens.
+
+Ensure equal card height and proper flexbox/grid spacing.
+
+Manual Invoice and Bulk Import boxes must:
+
+Keep consistent spacing
+
+Not stretch outside container
+
+Maintain responsive button alignment
+
+3) Customers → All Customers → Filter Dropdown
+
+The filter dropdown is currently transparent and overlapping the background.
+
+Make the dropdown non-transparent (solid background).
+
+Apply the following UI fixes:
+
+Add a white or #f8f8f8 background
+
+Add a slight shadow to match other UI elements
+
+Fix z-index so it appears above table and does not clip behind other components
+
+Maintain clean border radius consistent with the theme
+
+The dropdown should look similar to the filter dropdown in the sample image you provided.
+
+Required General Improvements
+
+Ensure all dropdowns across the application have consistent styling (non-transparent, proper shadows, clear borders).
+
+Ensure all lists and tables have stable alignment, no overflow, and no horizontal scrolling unless needed.
+
+Match the clean professional UI style shown in the screenshots.
+
+Deliver all changes with pixel-aligned UI, proper responsiveness, and smooth user experience.”

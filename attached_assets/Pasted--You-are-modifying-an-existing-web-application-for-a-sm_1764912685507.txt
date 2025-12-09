@@ -1,0 +1,464 @@
+**“You are modifying an existing web application for a small business accounting / billing system.
+Your job is to rebuild and refine the Customers module UI (list page + new customer form) so that it closely matches a modern accounting SaaS like Zoho Books, as shown in my reference screenshots, while keeping all existing backend integration and functionality fully working.
+
+Follow these rules strictly:
+
+Do not change the server port or any dev/build configuration. The app must run on the same port as it currently does.
+
+Do not change the technology stack or project structure; reuse the existing framework (routing, state management, API calls, etc.).
+
+Do not rename or remove any existing functions, API endpoints, or major components; only extend or refactor them safely.
+
+All buttons and links must be fully functional and wired correctly (no dummy or dead buttons).
+
+1. Overall Layout & Navigation
+
+Implement a left vertical navigation sidebar and a main content area:
+
+Left Sidebar:
+
+Fixed on the left, light background, subtle shadow.
+
+Sections with icons and labels similar to:
+
+Home
+
+Items
+
+Sales
+
+Customers
+
+Quotes
+
+Sales Orders
+
+Invoices
+
+Recurring Invoices
+
+Delivery Challans
+
+Payments Received
+
+Credit Notes
+
+e-Way Bills
+
+Purchases
+
+Time Tracking
+
+Banking
+
+Filing & Compliance
+
+Accountant
+
+Reports
+
+Documents
+
+The currently selected item (Sales > Customers) must be highlighted with:
+
+Solid background fill
+
+Bold label text
+
+A + icon next to “Customers” to indicate quick creation.
+
+Navigation items must actually route to the correct pages using the existing router (do not break links).
+
+Top Bar (for pages that need it, like in second screenshot):
+
+Dark or contrasting header strip across the top.
+
+Left: product logo (e.g., “Books”) and a search bar (“Search in Customers”). The search triggers the existing customer search logic.
+
+Right: quick action + button (for global “New” actions), notification bell, user menu/avatar, and other icons if already present in the project.
+
+All icons must be wired to existing handlers or stubs that can be implemented later (no dead onClick).
+
+Main Content Area:
+
+Scrollable vertically while the sidebar stays fixed.
+
+Adequate padding (top, left, right, bottom) and consistent spacing between elements.
+
+Use a clean, minimal design: lots of white space, thin dividers, subtle borders.
+
+2. Customers List Page (All Customers)
+
+Create a page that lists all customers with a table and toolbar, matching the style of the “All Customers” screenshots.
+
+2.1 Header & Toolbar
+
+Page title: All Customers with a small downward chevron next to it, to indicate it’s a dropdown filter (even if the dropdown is not fully implemented yet, the button must be clickable and open either a menu or placeholder).
+
+To the right of the title, include:
+
+Filter icon/button (small, left-aligned near table): clicking it should open filter options or at least trigger an existing filter panel or a placeholder callback.
+
+Far right (top toolbar):
+
+A primary button + New (or + New Customer) with:
+
+Rounded corners
+
+Solid blue background
+
+White text
+
+Hover effect (slightly darker).
+
+Clicking this button MUST open the New Customer form using the existing route or modal (depending on how the project is set up).
+
+2.2 Table Layout
+
+Implement a responsive table with columns similar to:
+
+Checkbox column (for selecting rows).
+
+NAME (customer display name; click opens customer details/edit).
+
+COMPANY NAME.
+
+EMAIL.
+
+WORK PHONE.
+
+GST TREATMENT.
+
+RECEIVABLES (BCY) or equivalent balance/outstanding field.
+
+Behaviors:
+
+The header row should be visually separated (slightly darker background, bold text, small up/down sort icons on sortable columns like NAME, COMPANY NAME, RECEIVABLES).
+
+Each row:
+
+Leftmost checkbox selects the customer; support “select all” using the header checkbox.
+
+Hovering over a row changes the background slightly.
+
+Clicking the customer name opens the Customer detail/edit view (use existing navigation/route handler).
+
+On the far right of a row, show a small dropdown/chevron button for row actions (if this exists in the backend, wire it; if not, at least have a placeholder menu with “Edit”, “View”, “Delete” actions that call existing functions or console.log temporarily).
+
+The receivables column must show currency formatted values, e.g., ₹0.00.
+
+2.3 Filters, Search, and Pagination
+
+Filters:
+
+Add a small control/icon left of the NAME column heading (as in screenshot) that opens a filter side panel or dropdown where users can filter by GST treatment, status, or other existing fields.
+
+Make sure this hooks into the existing filtering logic or at least calls a filter handler.
+
+Search:
+
+Provide a search input in the top bar (“Search in Customers”) or near the table header.
+
+Typing in search and pressing Enter (or clicking a search icon) must call the existing customer search API or function and update the table.
+
+Pagination / Scroll:
+
+If the dataset is large, ensure either:
+
+Backend pagination is respected; or
+
+The table scrolls smoothly while the header stays fixed at the top (if implemented that way).
+
+Do not break any existing pagination logic.
+
+3. New Customer Form Page / Modal
+
+Build a New Customer form that looks like the screenshots:
+
+Title at the top: New Customer.
+
+At the very top, a blue info strip: “Prefill Customer details from the GST portal using the Customer's GSTIN. Prefill >”
+
+The “Prefill” link should call an existing or placeholder function to fetch data from GST (if not implemented yet, wire it to a stub with a TODO).
+
+3.1 Basic Details Section
+
+Fields (arranged in a responsive grid, typically 2–3 columns):
+
+Customer Type (Business / Individual) – radio buttons:
+
+Default: Business.
+
+This should actually update the form’s state (e.g., toggling certain fields).
+
+Primary Contact:
+
+Salutation (dropdown)
+
+First Name (text field)
+
+Last Name (text field)
+
+Company Name (text field).
+
+Display Name* (required, with red label and star).
+
+This should be a selectable or type-ahead dropdown as in the screenshot (or at least a normal text field if type-ahead is not implemented yet).
+
+Email Address (text field with email icon).
+
+Phone:
+
+Work Phone (text field)
+
+Mobile (text field)
+
+Customer Language (dropdown, default: English).
+
+All fields:
+
+Use rounded input boxes with light borders and subtle focus outline.
+
+Show tooltips or small info icons where relevant (as in screenshot).
+
+Required fields should be clearly marked and validated on Save.
+
+3.2 Tab Section
+
+Below the main details, create a tab bar with these tabs:
+
+Other Details
+
+Address
+
+Contact Persons
+
+Custom Fields
+
+Reporting Tags
+
+Remarks
+
+Each tab must:
+
+Be clickable (no dead tabs).
+
+Switch the visible content without unmounting or losing the form state of other tabs.
+
+Use an underline or distinct color to show which tab is active.
+
+Tab: Other Details
+
+Fields (arranged similar to screenshot):
+
+GST Treatment* (dropdown, required).
+
+Place of Supply* (dropdown, required).
+
+PAN (text field).
+
+Tax Preference*
+
+Radio buttons: Taxable / Tax Exempt (required).
+
+Currency (dropdown, default INR - Indian Rupee).
+
+Opening Balance (text field; prefix with INR or selected currency).
+
+Payment Terms (dropdown, e.g., “Due on Receipt”, “Net 15”, etc.).
+
+Enable Portal? (checkbox):
+
+When checked, allows portal access and may show additional options if available.
+
+Documents:
+
+Upload File button with drag/drop or standard file select.
+
+Limit file size/number as indicated in the screenshot (max 10 files / 10MB each, or matching your backend).
+
+Tab: Address
+
+Two columns: Billing Address and Shipping Address.
+
+Each column includes:
+
+Attention (text).
+
+Country/Region (dropdown).
+
+Address (Street 1, Street 2).
+
+City (text).
+
+State (dropdown or text).
+
+Pin Code (text).
+
+Phone (text).
+
+Fax Number (text).
+
+Also add:
+
+A small link between sections: “Copy billing address” under Shipping Address, which on click copies values from Billing to Shipping fields.
+
+Tab: Contact Persons
+
+Table-like grid with columns:
+
+Salutation (dropdown).
+
+First Name (text).
+
+Last Name (text).
+
+Email Address (text).
+
+Work Phone (text).
+
+Mobile (text).
+
+Start with one empty row ready for input.
+
+An “Add Contact Person” button below the grid:
+
+Clicking this adds another row to the table.
+
+Each row has a three-dot action menu and a delete (X) icon on the right:
+
+Delete removes that contact person row from the form state.
+
+Tab: Custom Fields
+
+Dynamically render any custom form fields defined in the backend (if available).
+
+If no custom fields exist, show a friendly empty state message.
+
+Tab: Reporting Tags
+
+Allow selection of tags or categories (multi-select if supported).
+
+Use pill-style selected tags if possible.
+
+Tab: Remarks
+
+A large multi-line text area for notes about the customer.
+
+3.3 Form Buttons & Behavior
+
+At the bottom of the form (sticky footer if possible):
+
+Primary blue Save button:
+
+Performs full client-side validation.
+
+On success, calls the existing “create customer” API.
+
+On success, either:
+
+Redirects back to the Customers list and refreshes it; or
+
+Stays on the page and shows a success toast — whichever pattern is already used in the app.
+
+Secondary Cancel button:
+
+Returns to the Customers list or previous page without saving.
+
+Should confirm if there are unsaved changes (optional but preferred).
+
+Validation:
+
+Required fields (Display Name, GST Treatment, Place of Supply, Tax Preference, etc.) must show inline error messages if missing.
+
+Email fields must validate basic email format.
+
+Phone / mobile fields should allow only numeric characters plus optional + and spaces (if this is already logic in the app, reuse it).
+
+Prevent submission if there are validation errors.
+
+4. Wiring Buttons & Fixing Broken Interactions
+
+You must ensure all buttons and interactive controls are wired correctly:
+
++ New / + Add Customer:
+
+Opens the New Customer form with a clean state.
+
+Row click / name click:
+
+Opens existing customer details or edit form.
+
+Action dropdown / three dots on each row:
+
+Offers actions like Edit, View, Delete, and actually triggers those handlers.
+
+Checkboxes:
+
+Header checkbox selects/deselects all visible rows.
+
+Individual row checkboxes update the internal selection array.
+
+Filter controls:
+
+Open/close filter panel and apply filter to table data through existing filter functions.
+
+Tabs:
+
+Change active tab and render the correct form section without losing data from other sections.
+
+Copy billing address:
+
+Immediately copies all billing fields to the shipping fields in the form state.
+
+Add Contact Person:
+
+Adds a new empty row to the Contact Persons grid.
+
+File Upload:
+
+Opens native file selector and binds files to form data or existing upload handler.
+
+Save:
+
+Triggers full form validation and then API call.
+
+Handles loading state (disable button while saving).
+
+Shows success or error feedback.
+
+Cancel:
+
+Navigates back safely and clears form state.
+
+There must be no dummy buttons: every interactive element must either trigger real logic or a clearly marked TODO stub function.
+
+5. Responsiveness & UI Polish
+
+The layout must be fully responsive for:
+
+Desktop (main target, similar to screenshots).
+
+Tablet: table can scroll horizontally; sidebar collapses or shrinks.
+
+Mobile: consider stacking sections vertically and allowing horizontal scrolling for the table.
+
+Use consistent typography (same font family, similar sizes/weights to the reference screens).
+
+Use subtle shadows under cards and modals.
+
+Use rounded corners everywhere (sidebar, table container, inputs, buttons).
+
+Maintain high contrast and accessible color combinations.
+
+Add hover and focus states for:
+
+Buttons
+
+Table rows
+
+Inputs and dropdowns
+
+Ensure the app still builds and runs without configuration changes, and all existing routes and APIs continue to work.
+
+Deliver the final result as updated, production-ready code for the Customers list + New Customer form components with all interactions working and the UI closely matching the design in the screenshots.”**

@@ -1,0 +1,174 @@
+“Recreate and enhance all frontend UI functionality exactly as shown in my provided screenshots.
+Do not add any extra features, backend logic, or new modules.
+Only improve and implement the visible UI behaviors, interactions, dropdowns, modals, and components exactly as they appear in the images.
+Everything must work smoothly, responsively, and visually consistent with the style shown.
+Follow these requirements strictly:
+
+🔹 1. New Item Page (Goods / Service Form)
+Type Selector
+
+Two radio buttons: Goods and Service, visually identical to the screenshot.
+
+Toggling should switch the visible fields (SAC for service, HSN for goods).
+
+Name, Unit, SAC Fields
+
+Searchable Unit dropdown exactly like the screenshot:
+
+A search input inside the dropdown.
+
+Scrollable list of units (box, cm, ft, g, kg, etc.).
+
+“Configure Units” option at the bottom styled the same way.
+
+SAC field with a small search icon on the right.
+
+Tax Preference Dropdown
+
+A fully styled, large dropdown with:
+
+Search bar
+
+Options: Taxable, Non-Taxable, Out of Scope, Non-GST Supply
+
+Highlighting for the current selection
+
+Smooth dropdown animation
+
+Sales & Purchase Information Blocks
+
+Left and right two-column layout, exactly matching spacing from screenshots.
+
+Textarea auto-expands with scroll if content grows.
+
+Save & Cancel Buttons
+
+Styled exactly as shown:
+
+Blue Save button
+
+Gray Cancel button
+
+🔹 2. File Upload Component
+
+A button styled with:
+
+Dashed border
+
+Upload icon
+
+Dropdown arrow
+
+Text below: “You can upload a maximum of 10 files, 10MB each”
+
+Only implement frontend interaction — no real upload logic.
+
+🔹 3. Support Tickets Dashboard UI
+
+Recreate the ticket summary cards exactly as shown:
+
+Total Tickets
+
+Open
+
+In Progress
+
+Closed
+
+Each with color-coded background and icon
+
+Search bar with placeholder:
+
+“Search tickets by title, description, or ID…”
+
+Filters section exactly as shown:
+
+Status dropdown
+
+Priority dropdown
+
+Category dropdown
+
+Reset button
+
+Ticket List:
+
+Ticket number (#1, #2, etc.)
+
+Title
+
+Two-line description
+
+Status/priority badges with same colors and rounded shape
+
+Created/Assigned info on the right
+
+Only frontend display — no backend calls.
+
+🔹 4. MongoDB Error UI (Compass-Style Panel)
+
+Recreate the exact error panel style shown:
+
+Red error bar
+
+Message text: “connect ECONNREFUSED 127.0.0.1:27017”
+
+Styled input field
+
+Only frontend representation — no connection logic.
+
+🔹 5. Business Settings Page (myBillBook-like UI)
+
+Layout with two columns just like the screenshot.
+
+Upload Logo section with dashed border box.
+
+Input fields:
+
+Business name (with red asterisk)
+
+Phone number
+
+Email
+
+Billing address
+
+State dropdown
+
+Pincode
+
+City
+
+Business Type, Industry Type dropdowns matching the exact UI.
+
+Signature upload section with dashed box and “+ Add Signature”.
+
+Save Changes / Cancel buttons styled exactly as shown.
+
+Frontend only — no backend.
+
+🔹 6. Dropdowns & UI Controls
+
+All dropdowns must:
+
+Have search input inside them (like Unit and Tax Preference)
+
+Be scrollable
+
+Show selection with checkmark
+
+Close on outside click
+
+All text fields, labels, spacing, and borders must exactly match the screenshots.
+
+🔹 7. All UI Must Be Responsive
+
+Must match screenshot layout at desktop width.
+
+Smooth scrolling for long forms.
+
+Consistent spacing, shadows, border radius.
+
+Deliver only the frontend implementation for everything shown in the screenshots — no backend logic, no additional pages, and no extra features. All UI interactions must be functional and visually identical to the screenshots."
+
+If you want, I can also write

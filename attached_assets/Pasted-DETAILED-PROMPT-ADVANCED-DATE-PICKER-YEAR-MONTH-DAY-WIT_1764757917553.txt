@@ -1,0 +1,113 @@
+DETAILED PROMPT: ADVANCED DATE PICKER (YEAR → MONTH → DAY) WITH NUMBER-ONLY FORMAT
+Goal:
+
+Implement a custom Date Picker where the user selects Year → Month → Day in a controlled step-by-step flow.
+The final displayed date must use numbers only (DD/MM/YYYY or similar).
+
+1. Date Format (Numbers Only)
+
+The selected date must always be shown in numeric format:
+
+Examples:
+
+05/12/2025
+
+14-08-2024
+
+31.01.2026
+
+No month names, no words.
+
+2. Calendar Behavior
+Step 1 → Year Selection
+
+When the date input is clicked, the calendar opens.
+
+If the user clicks the year area at the top of the calendar, it must display a scrollable list/grid of years.
+
+The list should allow:
+
+Scrolling through past and future years (e.g., 1950 → 2100).
+
+Quick navigation with previous/next arrows.
+
+Smooth scrolling.
+
+Year selection behavior
+
+When a year is clicked → automatically navigate to Month Selection View.
+
+Step 2 → Month Selection
+
+After selecting a year, show 12 months in a grid (1–12).
+Each month must be displayed as a number only, not as text.
+
+Example grid:
+
+01  02  03
+04  05  06
+07  08  09
+10  11  12
+
+Month selection behavior
+
+Clicking a month → calendar switches to Day Selection View for that specific month.
+
+Step 3 → Day Selection
+
+After selecting the month, show a traditional day grid for that month.
+
+Rules:
+
+Days must also be numbers only.
+
+Disabled days for invalid dates (e.g., Feb 30).
+
+Today’s date can be highlighted.
+
+Day selection behavior
+
+When a day is clicked → the final date is filled into the field in numeric format (e.g., 14/06/2025).
+
+Calendar closes automatically after selection.
+
+3. UI Requirements
+General
+
+Smooth transitions between Year → Month → Day views.
+
+No overlapping, no text overflow, must be responsive.
+
+Works on mobile, tablet, and desktop.
+
+Year selection screen should show 12–20 years per view for easy scrolling.
+
+4. Functionality Requirements
+
+Navigation buttons (< and >) must work in all three views:
+
+In year view → jump by 12 years.
+
+In month view → change year.
+
+In day view → change month.
+
+The component must support:
+
+Manual typing (in numeric format).
+
+Validations for incorrect dates (e.g., 31/11/2024 should fail).
+
+5. Final Output Example
+
+When user selects:
+
+Year: 2027
+
+Month: 03
+
+Day: 18
+
+The input field shows:
+
+18/03/2027

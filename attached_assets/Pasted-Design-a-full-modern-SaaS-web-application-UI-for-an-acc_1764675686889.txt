@@ -1,0 +1,128 @@
+Design a full modern SaaS web application UI for an accounting and invoicing system called “Baniya Web/App”. 
+The UI should combine aesthetics similar to Zoho Books, FreshBooks, QuickBooks, and Notion—clean, spacious, and enterprise-friendly.
+
+Include two major modules in the preview:
+1. Manual Invoice Creation & Management
+2. Bulk Invoice Import system
+
+Use a clean white/light gray background, rounded cards, modern icons, subtle shadows, blue primary accents, and balanced spacing.
+
+────────────────────────
+SECTION 1 — MANUAL INVOICE CREATION UI
+────────────────────────
+Create a full-page “Create Invoice” screen with the following layout:
+
+TOP AREA:
+• Invoice title (e.g., Create Invoice)
+• Invoice number field (auto-filled, editable)
+• Customer selector with search dropdown
+• Dates section:
+  - Invoice Date calendar
+  - Due Date calendar
+  - Payment Terms dropdown
+• Salesperson dropdown (optional)
+• Attachment uploader area
+
+INVOICE HEADER PANEL:
+• Customer Name
+• Invoice #
+• Order Number
+• Terms (Payment Terms)
+• Due Date
+• Salesperson
+• File Attachment preview
+• Shipping charges input + “Apply Tax on Shipping” toggle
+• Adjustment field supporting positive and negative numbers
+• Notes & Terms inputs (multi-line fields)
+
+ITEM TABLE:
+Create a professional, spreadsheet-like table with:
+• Item Name selector
+• Quantity input (with inventory stock shown below: e.g., “Available: 120 units”)
+• Rate input with Price List auto-fill
+• Tax selection (GST/VAT etc.)
+• Discount field
+• Line Total (auto-calculated)
+
+Include row actions:
+• Add Row
+• Delete Row
+• “Bulk Actions” dropdown
+• “Add Items in Bulk” modal button
+
+BULK ITEM ENTRY MODAL:
+• Table-like bulk insertion UI
+• Multi-row paste input area
+• Auto-calculate totals as user inputs values
+
+PAYMENT WHILE CREATING INVOICE:
+• A toggle: “I have received the payment”
+• When ON → show payment method dropdown, account selection, amount field
+• Option for “Split Payment” (multiple payment rows)
+
+BOTTOM ACTION BAR:
+Buttons:
+• Save as Draft
+• Save and Send
+• Save and Send Later (open scheduler modal)
+• Cancel (ghost button)
+Make this area sticky so it remains visible when scrolling.
+
+────────────────────────
+SECTION 2 — BULK INVOICE IMPORT UI
+────────────────────────
+Design a separate screen for importing invoices in bulk.
+
+TOP PANEL:
+• Header: “Import Invoices”
+• Upload box:
+  - Drag & Drop CSV/TSV/XLS
+  - Max size: 10 MB
+  - Show uploaded file name & remove option
+
+CONFIGURATION STEP:
+A card with the following settings:
+• Character Encoding (default UTF-8)
+• File Delimiter selector: Comma, Semicolon, Tab
+• Auto-Generate Invoice Numbers? (Yes/No toggle)
+• Link Related Sales Orders toggle
+• Date Format selector
+• Decimal Format selector
+• Checkbox: "Save these settings for future imports"
+
+FIELD MAPPING STEP:
+Display a clean mapping UI:
+• Left column: file headers from the uploaded file
+• Right column: system fields (Invoice Number, Customer Name, Email, Product, Qty, Rate, Tax, etc.)
+• Dropdown mapping controls
+• Warning indicators for missing required fields
+• Option: “Map Customer Address to existing records”
+
+PREVIEW STEP:
+• A preview table showing how the imported file will convert into invoice entries.
+• Error validation messages for mismatched types (e.g., wrong date format, missing columns)
+
+FINAL STEP:
+• Import button (primary)
+• Cancel button
+• Summary indicators: number of invoices detected, errors found, rows skipped.
+
+────────────────────────
+VISUAL STYLE REQUIREMENTS
+────────────────────────
+• Modern enterprise UI in light mode.
+• Soft gradients, subtle dividers, white panels, clean typography.
+• Rounded 12–16px corner radius.
+• Icons similar to Lucide or Material Icons.
+• Blue #3F7DE8 as the primary color.
+• Plenty of whitespace, readable layout.
+• Responsive grid that works across desktop and tablet.
+
+────────────────────────
+ADDITIONAL REQUEST
+────────────────────────
+Generate a single visual mockup combining:
+1. Manual Invoice Creation screen (left side of the image)
+2. Bulk Import flow summary cards (right side of the image)
+3. Optional small flow diagram or breadcrumb navigation showing the steps:
+   “Upload → Configure → Map Fields → Preview → Import”
